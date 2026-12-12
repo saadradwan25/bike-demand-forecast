@@ -1,0 +1,653 @@
+{
+  "data": {
+    "working_day_peak_hour": 17,
+    "non_working_day_peak_hour": 13,
+    "working_day_peak_mean": 525.3,
+    "non_working_day_peak_mean": 372.7,
+    "weather_table": {
+      "1": {
+        "hours": 11413,
+        "mean_cnt": 204.9,
+        "mean_temp_c": 16.0
+      },
+      "2": {
+        "hours": 4544,
+        "mean_cnt": 175.2,
+        "mean_temp_c": 14.3
+      },
+      "3": {
+        "hours": 1419,
+        "mean_cnt": 111.6,
+        "mean_temp_c": 13.5
+      },
+      "4": {
+        "hours": 3,
+        "mean_cnt": 74.3,
+        "mean_temp_c": 0.8
+      }
+    },
+    "corr_temp_c_cnt": 0.405,
+    "corr_hum_pct_cnt": -0.323,
+    "corr_wind_kph_cnt": 0.093,
+    "commute_window_share_working_day": 0.515,
+    "n_holiday_hours": 500
+  },
+  "split": {
+    "train_rows": 13003,
+    "test_rows": 4309,
+    "test_rows_excluded_no_comparable_history": 67,
+    "train_start": "2011-01-01 00:00:00",
+    "train_end": "2012-06-30 23:00:00",
+    "test_start": "2012-07-01 00:00:00",
+    "test_end": "2012-12-31 23:00:00",
+    "test_mean_demand": 255.6,
+    "train_mean_demand": 167.7
+  },
+  "baselines": {
+    "train_mean": {
+      "MAE": 178.02,
+      "RMSE": 236.91,
+      "R2": -0.1594,
+      "WAPE": 0.6966,
+      "n": 4309
+    },
+    "seasonal_naive_24h": {
+      "MAE": 79.69,
+      "RMSE": 133.25,
+      "R2": 0.6332,
+      "WAPE": 0.3118,
+      "n": 4309
+    },
+    "seasonal_naive_168h": {
+      "MAE": 62.57,
+      "RMSE": 106.46,
+      "R2": 0.7659,
+      "WAPE": 0.2448,
+      "n": 4309
+    }
+  },
+  "ridge_linear": {
+    "MAE": 89.3,
+    "RMSE": 162.45,
+    "R2": 0.4549,
+    "WAPE": 0.3494,
+    "n": 4309
+  },
+  "lightgbm_with_history_median": {
+    "MAE": 34.08,
+    "RMSE": 55.83,
+    "R2": 0.9356,
+    "WAPE": 0.1333,
+    "n": 4309
+  },
+  "smearing_factor": 1.06,
+  "lightgbm_with_history": {
+    "MAE": 32.13,
+    "RMSE": 51.96,
+    "R2": 0.9442,
+    "WAPE": 0.1257,
+    "n": 4309,
+    "best_iteration": 140
+  },
+  "lightgbm_no_history": {
+    "MAE": 62.11,
+    "RMSE": 92.87,
+    "R2": 0.8218,
+    "WAPE": 0.243,
+    "n": 4309,
+    "best_iteration": 116
+  },
+  "interval_coverage_by_segment": {
+    "bad_weather": {
+      "hours": 223,
+      "coverage_80": 0.7758,
+      "mean_width_80": 189.11,
+      "mae": 61.59,
+      "mean_demand": 219.6,
+      "calibrated": true
+    },
+    "holiday": {
+      "hours": 108,
+      "coverage_80": 0.6667,
+      "mean_width_80": 153.5,
+      "mae": 50.22,
+      "mean_demand": 254.7,
+      "calibrated": false
+    },
+    "night_0_5": {
+      "hours": 1065,
+      "coverage_80": 0.7756,
+      "mean_width_80": 26.83,
+      "mae": 8.07,
+      "mean_demand": 34.3,
+      "calibrated": true
+    },
+    "weekend": {
+      "hours": 876,
+      "coverage_80": 0.7614,
+      "mean_width_80": 145.77,
+      "mae": 37.9,
+      "mean_demand": 302.1,
+      "calibrated": true
+    },
+    "working_day": {
+      "hours": 2037,
+      "coverage_80": 0.7526,
+      "mean_width_80": 174.38,
+      "mae": 38.05,
+      "mean_demand": 355.2,
+      "calibrated": true
+    }
+  },
+  "staffing_decision": {
+    "rule": "stage capacity at the upper bound of the 80% interval",
+    "share_of_hours_short_with_point_forecast": 0.4748,
+    "share_of_hours_short_with_upper_bound": 0.1699,
+    "target_share_short": 0.1,
+    "mean_unused_capacity_rides_upper_bound": 41.2,
+    "mean_unused_capacity_rides_point": -0.5
+  },
+  "fit_for_use": {
+    "rule": "a segment is fit for use when the model's MAE is at least 20% lower than the seasonal naive baseline in that segment",
+    "by_hour_band": {
+      "00-05 (night)": {
+        "hours": 1065,
+        "mae_model": 8.07,
+        "mae_seasonal_naive": 12.77,
+        "improvement_vs_naive": 0.368,
+        "wape_model": 0.235,
+        "wape_seasonal_naive": 0.3719,
+        "mean_demand": 34.3,
+        "beats_baseline_by_20pct": true
+      },
+      "06-09 (morning peak)": {
+        "hours": 716,
+        "mae_model": 33.03,
+        "mae_seasonal_naive": 69.49,
+        "improvement_vs_naive": 0.525,
+        "wape_model": 0.1121,
+        "wape_seasonal_naive": 0.2358,
+        "mean_demand": 294.7,
+        "beats_baseline_by_20pct": true
+      },
+      "10-15 (daytime)": {
+        "hours": 1080,
+        "mae_model": 39.86,
+        "mae_seasonal_naive": 76.92,
+        "improvement_vs_naive": 0.482,
+        "wape_model": 0.1268,
+        "wape_seasonal_naive": 0.2447,
+        "mean_demand": 314.3,
+        "beats_baseline_by_20pct": true
+      },
+      "16-19 (evening peak)": {
+        "hours": 724,
+        "mae_model": 59.77,
+        "mae_seasonal_naive": 116.33,
+        "improvement_vs_naive": 0.486,
+        "wape_model": 0.1182,
+        "wape_seasonal_naive": 0.23,
+        "mean_demand": 505.8,
+        "beats_baseline_by_20pct": true
+      },
+      "20-23 (evening)": {
+        "hours": 724,
+        "mae_model": 27.48,
+        "mae_seasonal_naive": 53.82,
+        "improvement_vs_naive": 0.489,
+        "wape_model": 0.1344,
+        "wape_seasonal_naive": 0.2631,
+        "mean_demand": 204.5,
+        "beats_baseline_by_20pct": true
+      }
+    },
+    "by_weather": {
+      "weathersit_1": {
+        "hours": 2781,
+        "mae_model": 30.74,
+        "mae_seasonal_naive": 56.11,
+        "improvement_vs_naive": 0.452,
+        "wape_model": 0.1134,
+        "wape_seasonal_naive": 0.2069,
+        "mean_demand": 271.1,
+        "beats_baseline_by_20pct": true
+      },
+      "weathersit_2": {
+        "hours": 1244,
+        "mae_model": 31.07,
+        "mae_seasonal_naive": 63.7,
+        "improvement_vs_naive": 0.512,
+        "wape_model": 0.1307,
+        "wape_seasonal_naive": 0.2681,
+        "mean_demand": 237.7,
+        "beats_baseline_by_20pct": true
+      },
+      "weathersit_3": {
+        "hours": 284,
+        "mae_model": 50.4,
+        "mae_seasonal_naive": 120.84,
+        "improvement_vs_naive": 0.583,
+        "wape_model": 0.2776,
+        "wape_seasonal_naive": 0.6655,
+        "mean_demand": 181.6,
+        "beats_baseline_by_20pct": true
+      }
+    },
+    "by_holiday": {
+      "holiday": {
+        "hours": 142,
+        "mae_model": 40.44,
+        "mae_seasonal_naive": 147.67,
+        "improvement_vs_naive": 0.726,
+        "wape_model": 0.2006,
+        "wape_seasonal_naive": 0.7326,
+        "mean_demand": 201.6,
+        "beats_baseline_by_20pct": true
+      },
+      "not_holiday": {
+        "hours": 4167,
+        "mae_model": 31.85,
+        "mae_seasonal_naive": 59.67,
+        "improvement_vs_naive": 0.466,
+        "wape_model": 0.1237,
+        "wape_seasonal_naive": 0.2318,
+        "mean_demand": 257.4,
+        "beats_baseline_by_20pct": true
+      }
+    },
+    "share_of_test_hours_beating_baseline_by_20pct": 1.0
+  },
+  "error_by_weather": {
+    "1": {
+      "hours": 2781,
+      "mae": 30.74,
+      "mean_demand": 271.14
+    },
+    "2": {
+      "hours": 1244,
+      "mae": 31.07,
+      "mean_demand": 237.65
+    },
+    "3": {
+      "hours": 284,
+      "mae": 50.4,
+      "mean_demand": 181.57
+    }
+  },
+  "error_by_hour_band": {
+    "00-05": {
+      "hours": 1065,
+      "mae": 8.07,
+      "mean_demand": 34.3,
+      "wape": 0.235
+    },
+    "06-09": {
+      "hours": 716,
+      "mae": 33.03,
+      "mean_demand": 294.7,
+      "wape": 0.1121
+    },
+    "10-15": {
+      "hours": 1080,
+      "mae": 39.86,
+      "mean_demand": 314.3,
+      "wape": 0.1268
+    },
+    "16-19": {
+      "hours": 724,
+      "mae": 59.77,
+      "mean_demand": 505.8,
+      "wape": 0.1182
+    },
+    "20-23": {
+      "hours": 724,
+      "mae": 27.48,
+      "mean_demand": 204.5,
+      "wape": 0.1344
+    }
+  },
+  "top_features": [
+    {
+      "feature": "cnt_lag_1",
+      "gain_share": 0.5112
+    },
+    {
+      "feature": "cnt_lag_168",
+      "gain_share": 0.3615
+    },
+    {
+      "feature": "hr",
+      "gain_share": 0.0464
+    },
+    {
+      "feature": "hour_cos",
+      "gain_share": 0.0267
+    },
+    {
+      "feature": "cnt_lag_24",
+      "gain_share": 0.0154
+    },
+    {
+      "feature": "cnt_lag_2",
+      "gain_share": 0.0097
+    },
+    {
+      "feature": "weathersit",
+      "gain_share": 0.0078
+    },
+    {
+      "feature": "workingday",
+      "gain_share": 0.0055
+    },
+    {
+      "feature": "hour_sin",
+      "gain_share": 0.0037
+    },
+    {
+      "feature": "cnt_roll_24_max",
+      "gain_share": 0.0028
+    },
+    {
+      "feature": "is_night",
+      "gain_share": 0.0023
+    },
+    {
+      "feature": "cnt_roll_168_mean",
+      "gain_share": 0.0022
+    },
+    {
+      "feature": "cnt_roll_24_mean",
+      "gain_share": 0.0019
+    },
+    {
+      "feature": "hum_pct",
+      "gain_share": 0.0016
+    },
+    {
+      "feature": "weekday",
+      "gain_share": 0.0014
+    }
+  ],
+  "sql": {
+    "q1_peak_hours_working_day": [
+      {
+        "hr": 17,
+        "rides": 163391,
+        "pct_of_working_day_rides": 11.38
+      },
+      {
+        "hr": 18,
+        "rides": 153633,
+        "pct_of_working_day_rides": 10.7
+      },
+      {
+        "hr": 8,
+        "rides": 149918,
+        "pct_of_working_day_rides": 10.44
+      },
+      {
+        "hr": 19,
+        "rides": 109003,
+        "pct_of_working_day_rides": 7.59
+      },
+      {
+        "hr": 16,
+        "rides": 92514,
+        "pct_of_working_day_rides": 6.44
+      },
+      {
+        "hr": 7,
+        "rides": 90904,
+        "pct_of_working_day_rides": 6.33
+      }
+    ],
+    "q2_weekday_vs_weekend_profile": [
+      {
+        "hr": 0,
+        "avg_working_day": 44.2,
+        "avg_weekend_or_holiday": 108.5
+      },
+      {
+        "hr": 1,
+        "avg_working_day": 19.4,
+        "avg_weekend_or_holiday": 84.5
+      },
+      {
+        "hr": 2,
+        "avg_working_day": 9.8,
+        "avg_weekend_or_holiday": 63.1
+      },
+      {
+        "hr": 3,
+        "avg_working_day": 5.5,
+        "avg_weekend_or_holiday": 29.9
+      },
+      {
+        "hr": 4,
+        "avg_working_day": 6.0,
+        "avg_weekend_or_holiday": 9.9
+      },
+      {
+        "hr": 5,
+        "avg_working_day": 32.0,
+        "avg_weekend_or_holiday": 10.1
+      },
+      {
+        "hr": 6,
+        "avg_working_day": 127.5,
+        "avg_weekend_or_holiday": 23.4
+      },
+      {
+        "hr": 7,
+        "avg_working_day": 366.5,
+        "avg_weekend_or_holiday": 54.6
+      },
+      {
+        "hr": 8,
+        "avg_working_day": 604.5,
+        "avg_weekend_or_holiday": 134.6
+      },
+      {
+        "hr": 9,
+        "avg_working_day": 302.4,
+        "avg_weekend_or_holiday": 215.2
+      },
+      {
+        "hr": 10,
+        "avg_working_day": 169.3,
+        "avg_weekend_or_holiday": 316.9
+      },
+      {
+        "hr": 11,
+        "avg_working_day": 198.7,
+        "avg_weekend_or_holiday": 391.7
+      },
+      {
+        "hr": 12,
+        "avg_working_day": 253.6,
+        "avg_weekend_or_holiday": 451.0
+      },
+      {
+        "hr": 13,
+        "avg_working_day": 250.4,
+        "avg_weekend_or_holiday": 458.9
+      },
+      {
+        "hr": 14,
+        "avg_working_day": 229.8,
+        "avg_weekend_or_holiday": 447.9
+      },
+      {
+        "hr": 15,
+        "avg_working_day": 256.0,
+        "avg_weekend_or_holiday": 438.1
+      },
+      {
+        "hr": 16,
+        "avg_working_day": 371.5,
+        "avg_weekend_or_holiday": 427.7
+      },
+      {
+        "hr": 17,
+        "avg_working_day": 656.2,
+        "avg_weekend_or_holiday": 395.1
+      },
+      {
+        "hr": 18,
+        "avg_working_day": 617.0,
+        "avg_weekend_or_holiday": 337.5
+      },
+      {
+        "hr": 19,
+        "avg_working_day": 437.8,
+        "avg_weekend_or_holiday": 275.7
+      },
+      {
+        "hr": 20,
+        "avg_working_day": 311.6,
+        "avg_weekend_or_holiday": 208.2
+      },
+      {
+        "hr": 21,
+        "avg_working_day": 229.0,
+        "avg_weekend_or_holiday": 168.6
+      },
+      {
+        "hr": 22,
+        "avg_working_day": 168.8,
+        "avg_weekend_or_holiday": 137.1
+      },
+      {
+        "hr": 23,
+        "avg_working_day": 108.8,
+        "avg_weekend_or_holiday": 101.1
+      }
+    ],
+    "q3_year_over_year_growth": [
+      {
+        "mnth": 1,
+        "avg_hourly_2011": 55.5,
+        "avg_hourly_2012": 130.6,
+        "pct_change": 135.2
+      },
+      {
+        "mnth": 2,
+        "avg_hourly_2011": 74.3,
+        "avg_hourly_2012": 149.0,
+        "pct_change": 100.6
+      },
+      {
+        "mnth": 3,
+        "avg_hourly_2011": 87.7,
+        "avg_hourly_2012": 221.9,
+        "pct_change": 152.9
+      },
+      {
+        "mnth": 4,
+        "avg_hourly_2011": 131.9,
+        "avg_hourly_2012": 242.7,
+        "pct_change": 83.9
+      },
+      {
+        "mnth": 5,
+        "avg_hourly_2011": 182.6,
+        "avg_hourly_2012": 263.3,
+        "pct_change": 44.2
+      },
+      {
+        "mnth": 6,
+        "avg_hourly_2011": 199.3,
+        "avg_hourly_2012": 281.7,
+        "pct_change": 41.3
+      },
+      {
+        "mnth": 7,
+        "avg_hourly_2011": 190.0,
+        "avg_hourly_2012": 273.7,
+        "pct_change": 44.1
+      },
+      {
+        "mnth": 8,
+        "avg_hourly_2011": 187.0,
+        "avg_hourly_2012": 288.3,
+        "pct_change": 54.2
+      },
+      {
+        "mnth": 9,
+        "avg_hourly_2011": 177.7,
+        "avg_hourly_2012": 303.6,
+        "pct_change": 70.8
+      },
+      {
+        "mnth": 10,
+        "avg_hourly_2011": 166.2,
+        "avg_hourly_2012": 280.8,
+        "pct_change": 68.9
+      },
+      {
+        "mnth": 11,
+        "avg_hourly_2011": 142.1,
+        "avg_hourly_2012": 212.6,
+        "pct_change": 49.6
+      },
+      {
+        "mnth": 12,
+        "avg_hourly_2011": 117.8,
+        "avg_hourly_2012": 166.7,
+        "pct_change": 41.5
+      }
+    ],
+    "q4_weather_effect": [
+      {
+        "weathersit": 1,
+        "hours": 11413,
+        "avg_cnt": 204.9,
+        "avg_temp_c": 16.0,
+        "avg_humidity_pct": 57.4
+      },
+      {
+        "weathersit": 2,
+        "hours": 4544,
+        "avg_cnt": 175.2,
+        "avg_temp_c": 14.3,
+        "avg_humidity_pct": 69.9
+      },
+      {
+        "weathersit": 3,
+        "hours": 1419,
+        "avg_cnt": 111.6,
+        "avg_temp_c": 13.5,
+        "avg_humidity_pct": 82.8
+      },
+      {
+        "weathersit": 4,
+        "hours": 3,
+        "avg_cnt": 74.3,
+        "avg_temp_c": 0.8,
+        "avg_humidity_pct": 88.3
+      }
+    ]
+  },
+  "intervals": {
+    "80": {
+      "nominal_coverage": 0.8,
+      "raw_quantile_coverage": 0.6781,
+      "raw_quantile_mean_width": 112.43,
+      "conformal_offset_log_units": 0.0432,
+      "conformal_multiplier": 1.0442,
+      "empirical_coverage": 0.7591,
+      "mean_width": 132.33,
+      "median_width": 107.46
+    },
+    "90": {
+      "nominal_coverage": 0.9,
+      "raw_quantile_coverage": 0.7981,
+      "raw_quantile_mean_width": 159.51,
+      "conformal_offset_log_units": 0.0636,
+      "conformal_multiplier": 1.0656,
+      "empirical_coverage": 0.8754,
+      "mean_width": 188.84,
+      "median_width": 154.91
+    }
+  }
+}
